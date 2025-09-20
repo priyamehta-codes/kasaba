@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import CategoryList from '@/components/CategoryList';
 import TransactionForm from '@/components/TransactionForm';
+import BudgetChart from '@/components/BudgetChart';
 
 function getCurrentMonth() {
   const d = new Date();
@@ -20,14 +21,20 @@ export default function Home() {
         <p className="text-gray-500 text-sm">Monthly budget overview for {month}</p>
       </div>
 
-      <CategoryList key={`cat-${refreshKey}`} />
+      <div className="bg-white rounded-lg border border-gray-200 p-5">
+        <BudgetChart month={month} refreshKey={refreshKey} />
+      </div>
 
-      <hr className="border-gray-200" />
+      <div className="bg-white rounded-lg border border-gray-200 p-5">
+        <CategoryList key={`cat-${refreshKey}`} />
+      </div>
 
-      <TransactionForm
-        month={month}
-        onAdd={() => setRefreshKey(k => k + 1)}
-      />
+      <div className="bg-white rounded-lg border border-gray-200 p-5">
+        <TransactionForm
+          month={month}
+          onAdd={() => setRefreshKey(k => k + 1)}
+        />
+      </div>
     </div>
   );
 }
